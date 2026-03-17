@@ -31,17 +31,16 @@ const TextGradient: React.FC<TextGradientProps> = ({
 }) => {
   const gradientId = useMemo(
     () => `text-gradient-${Math.random().toString(36).slice(2)}`,
-    [],
+    []
   );
 
-  const normalizedColors =
-    colors.length >= 2 ? colors : ['#739FFF', '#A131F9'];
+  const normalizedColors = colors.length >= 2 ? colors : ['#739FFF', '#A131F9'];
 
   const hasValidLocations =
     Array.isArray(locations) && locations.length === normalizedColors.length;
 
   const computedOffsets = normalizedColors.map((_, index) => {
-    const rawOffset = hasValidLocations
+    const rawOffset: any = hasValidLocations
       ? (locations as number[])[index]
       : normalizedColors.length === 1
       ? 0
@@ -55,7 +54,7 @@ const TextGradient: React.FC<TextGradientProps> = ({
   const safeHorizontalPadding =
     horizontalPadding ?? Math.max(4, Math.round(fontSize * 0.2));
   const autoWidth = Math.ceil(
-    estimatedTextWidth + safeHorizontalPadding * 2 + widthOffset,
+    estimatedTextWidth + safeHorizontalPadding * 2 + widthOffset
   );
   const svgWidth = width ?? Math.max(1, autoWidth);
   const svgHeight = height ?? Math.ceil(fontSize * 1.6);
