@@ -1,12 +1,16 @@
 import { Text, View, StyleSheet } from 'react-native';
-import { multiply } from 'react-native-lite-text-gradient';
+import { TextGradient } from 'react-native-lite-text-gradient';
 
-const result = multiply(3, 7);
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Result: {result}</Text>
+      <TextGradient
+        text="Hello, Gradient!"
+        fontSize={40}
+        colors={['#FF6B6B', '#FFD93D']}
+        locations={[0, 1]}
+      />
     </View>
   );
 }
